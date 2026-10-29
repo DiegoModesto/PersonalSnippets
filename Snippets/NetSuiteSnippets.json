@@ -252,6 +252,46 @@
 			"export let afterSubmit: afterSubmit = (context: afterSubmitContext) => { }"
 		],
 	},
+	"EventSubscriber NetSuite - JavaScript": {
+		"scope": "javascript",
+		"prefix": "nsEventSubscriber",
+		"body": [
+			" /**",
+			" * @NApiVersion 2.1",
+			" * @NScriptType EventSubscriber",
+			" */",
+			" define([], () => {",
+			" async function handle(options) {",
+			" }",
+			" ",
+			" return {",
+			" handle: handle",
+			" };",
+			" }); "
+					
+		]
+	},
+	"EventSubscriber NetSuite - TypeScript": {
+		"scope": "typescript",
+		"prefix": "tsEventSubscriber",
+		"body": [
+			"/**",
+			" * @NApiVersion 2.1",
+			" * @NScriptType EventSubscriber",
+			" */",
+			"define([], () => {",
+			"    async function handle(options) {",
+			"",
+			"    }",
+			"",
+			"    return {",
+			"        handle: handle",
+			"    };",
+			"}); ",
+			"",
+			"          "
+		]
+	},
 	"UserEvent NetSuite - JavaScript": {
 		"scope": "javascript",
 		"prefix": "nsUserEvent",
