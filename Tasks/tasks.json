@@ -32,7 +32,7 @@
             {
                   "label": "Upload TypeScript to NetSuite",
                   "type": "shell",
-                  "command": "FILE_PATH='${relativeFile}'; JS_FILE=$(echo \"$FILE_PATH\" | sed 's|^src/Source|/SuiteScripts|' | sed 's|.ts$|.js|'); suitecloud file:upload --paths \"$JS_FILE\"",
+                  "command": "FILE_PATH='${relativeFile}'; JS_FILE=$(node -e \"const fs = require('fs'), path = require('path'); const read = (f) => { const t = fs.readFileSync(f, 'utf8'); try { return JSON.parse(t); } catch { return JSON.parse(t.replace(/^\\\\s*\\\\/\\\\/.*\\$/gm, '').replace(/,(\\\\s*[}\\\\]])/g, '\\$1')); } }; const c = read('tsconfig.json').compilerOptions || {}; const rootDir = c.rootDir || 'src/Source', outDir = c.outDir || 'src/FileCabinet/SuiteScripts'; const js = path.posix.join(outDir, path.posix.relative(rootDir, process.argv[1])).replace(/\\\\.ts\\$/, '.js'); console.log(js.replace(/^(\\\\.\\\\/)?src\\\\/FileCabinet/, ''));\" \"$FILE_PATH\"); suitecloud file:upload --paths \"$JS_FILE\"",
                   "problemMatcher": [],
                   "group": {
                         "kind": "build",

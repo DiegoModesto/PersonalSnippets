@@ -268,8 +268,8 @@ Scheduled Script SuiteScript 2.1.
  * @NModuleScope SameAccount
  */
 
-import { EntryPoints } from 'N/types';
 import * as log from 'N/log';
+import type { EntryPoints } from 'N/types';
 
 export const execute: EntryPoints.Scheduled.execute = (context) => {
     █
@@ -352,8 +352,8 @@ Client Script SuiteScript 2.1 (validation entry points return true).
  * @NModuleScope SameAccount
  */
 
-import { EntryPoints } from 'N/types';
 import * as log from 'N/log';
+import type { EntryPoints } from 'N/types';
 
 export const pageInit: EntryPoints.Client.pageInit = (context) => {
     █
@@ -433,8 +433,8 @@ User Event Script SuiteScript 2.1.
  * @NModuleScope SameAccount
  */
 
-import { EntryPoints } from 'N/types';
 import * as log from 'N/log';
+import type { EntryPoints } from 'N/types';
 
 export const beforeLoad: EntryPoints.UserEvent.beforeLoad = (context) => {
     █
@@ -505,8 +505,8 @@ Map/Reduce Script SuiteScript 2.1.
  * @NModuleScope SameAccount
  */
 
-import { EntryPoints } from 'N/types';
 import * as log from 'N/log';
+import type { EntryPoints } from 'N/types';
 
 export const getInputData: EntryPoints.MapReduce.getInputData = (context) => {
     █
@@ -570,8 +570,8 @@ Suitelet SuiteScript 2.1.
  * @NModuleScope SameAccount
  */
 
-import { EntryPoints } from 'N/types';
 import * as log from 'N/log';
+import type { EntryPoints } from 'N/types';
 
 export const onRequest: EntryPoints.Suitelet.onRequest = (context) => {
     █
@@ -633,8 +633,8 @@ RESTlet SuiteScript 2.1 (delete_ is exported as 'delete').
  * @NModuleScope SameAccount
  */
 
-import { EntryPoints } from 'N/types';
 import * as log from 'N/log';
+import type { EntryPoints } from 'N/types';
 
 export const get: EntryPoints.RESTlet.get = (requestParams) => {
     █
@@ -741,8 +741,8 @@ Mass Update Script SuiteScript 2.1.
  * @NModuleScope SameAccount
  */
 
-import { EntryPoints } from 'N/types';
 import * as log from 'N/log';
+import type { EntryPoints } from 'N/types';
 
 export const each: EntryPoints.MassUpdate.each = (params) => {
     // params.type / params.id identify the record
@@ -791,8 +791,8 @@ Portlet Script SuiteScript 2.1.
  * @NModuleScope SameAccount
  */
 
-import { EntryPoints } from 'N/types';
 import * as log from 'N/log';
+import type { EntryPoints } from 'N/types';
 
 export const render: EntryPoints.Portlet.render = (params) => {
     const portlet = params.portlet;
@@ -840,8 +840,8 @@ Workflow Action Script SuiteScript 2.1 (the return value is saved to the 'Store 
  * @NModuleScope SameAccount
  */
 
-import { EntryPoints } from 'N/types';
 import * as log from 'N/log';
+import type { EntryPoints } from 'N/types';
 
 export const onAction: EntryPoints.WorkflowAction.onAction = (context) => {
     █
@@ -899,8 +899,8 @@ Bundle Installation Script SuiteScript 2.1.
  * @NModuleScope SameAccount
  */
 
-import { EntryPoints } from 'N/types';
 import * as log from 'N/log';
+import type { EntryPoints } from 'N/types';
 
 export const beforeInstall: EntryPoints.BundleInstallation.beforeInstall = (params) => {
     █
@@ -955,8 +955,8 @@ SDF Installation Script SuiteScript 2.1 (run via deploy.xml).
  * @NModuleScope SameAccount
  */
 
-import { EntryPoints } from 'N/types';
 import * as log from 'N/log';
+import type { EntryPoints } from 'N/types';
 
 export const run: EntryPoints.SDFInstallation.run = (context) => {
     // context.fromVersion / context.toVersion
@@ -1050,12 +1050,12 @@ src/FileCabinet/SuiteScripts/<Project Name>/_EntryPoints/<File Name>.js
 The task uses the SuiteCloud CLI to upload the file to:
 
 ```bash
-suitecloud file:upload --path "/SuiteScripts/<Project Name>/_EntryPoints/<File Name>.js"
+suitecloud file:upload --paths "/SuiteScripts/<Project Name>/_EntryPoints/<File Name>.js"
 ```
 
 #### Upload TypeScript to NetSuite
 
-This task automatically uploads the file following the folder structure, mapping the TypeScript path to the compiled file path.
+This task automatically uploads the compiled file that matches the open `.ts`. It reads `compilerOptions.rootDir` and `outDir` from `tsconfig.json` (defaults: `src/Source` and `src/FileCabinet/SuiteScripts`) to build the File Cabinet path, so it works both with `outDir` set to `src/FileCabinet/SuiteScripts` and with one folder per project (e.g. `src/FileCabinet/SuiteScripts/MyProject`, as in projects created by `nsk init`). The `.js` must already be compiled.
 
 For example:
 
@@ -1066,5 +1066,5 @@ src/Source/<Project Name>/_EntryPoints/<File Name>.ts
 The task uses the SuiteCloud CLI to upload the file to:
 
 ```bash
-suitecloud file:upload --path "/SuiteScripts/<Project Name>/_EntryPoints/<File Name>.js"
+suitecloud file:upload --paths "/SuiteScripts/<Project Name>/_EntryPoints/<File Name>.js"
 ```
